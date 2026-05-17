@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Care HQ - The Cheshire Service Tier Scorecard</title>
+<meta name="description" content="The 90-second tier-router scorecard for the autocarehq.co.uk service ladder. Picks the right tier before the contact form, so the conversation after is short.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Auto Care HQ - The Cheshire Service Tier Scorecard">
+<meta property="og:description" content="The 90-second router that picks your service tier and pre-fills the inquiry form. Sample landing built by AG1 Consulting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrei170.github.io/auto-care-hq-landing/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg-deep:#050506;--bg-elev:#0e0e10;--bg-card:rgba(20,20,24,0.7);--accent:#d4af37;--accent-bright:#ecc88a;--text-primary:#ece9e3;--text-secondary:#a09c93;--text-muted:#6c685f;--border:rgba(212,175,55,0.18);--border-strong:rgba(212,175,55,0.45);--accent-soft:rgba(212,175,55,0.08);--risk-red:#dc4040;--risk-soft:rgba(220,64,64,0.08)}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg-deep);color:var(--text-primary);line-height:1.65;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 10% 0%,rgba(212,175,55,0.07),transparent 50%),radial-gradient(circle at 90% 100%,rgba(212,175,55,0.05),transparent 50%);pointer-events:none;z-index:0}
+  .container{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .container-narrow{max-width:780px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-0.01em;line-height:1.15}
+  nav{position:fixed;top:0;left:0;right:0;padding:16px 0;background:rgba(5,5,6,0.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);z-index:100}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 28px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:0.04em}
+  .nav-cta{padding:10px 22px;background:var(--accent);color:var(--bg-deep);border-radius:2px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+  .nav-cta:hover{background:var(--accent-bright)}
+  .hero{padding:130px 0 50px;text-align:center}
+  .eyebrow{display:inline-block;padding:8px 18px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:100px;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-bright);margin-bottom:28px}
+  .hero h1{font-size:clamp(38px,5.5vw,64px);line-height:1.08;margin:0 auto 20px;max-width:880px;text-align:center;text-wrap:balance}
+  .hero h1 em{color:var(--accent);font-style:italic;font-weight:400}
+  .hero-sub{font-size:18px;color:var(--text-secondary);max-width:680px;margin:0 auto 32px;line-height:1.65;text-align:center;text-wrap:pretty}
+  .hero-meta{text-align:center;margin:0 auto 36px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted)}
+  .hero-meta span{margin:0 14px}
+  .cta-primary{display:inline-block;padding:18px 44px;background:var(--accent);color:var(--bg-deep);border-radius:3px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;box-shadow:0 12px 30px rgba(212,175,55,0.25)}
+  .cta-primary:hover{background:var(--accent-bright);transform:translateY(-2px)}
+  .cta-wrap{text-align:center}
+  section{padding:80px 0}
+  .section-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;text-align:center}
+  .section-title{font-size:clamp(32px,4.5vw,52px);margin-bottom:18px;text-align:center;line-height:1.12}
+  .section-title em{color:var(--accent);font-style:italic;font-weight:400}
+  .section-intro{font-size:17px;color:var(--text-secondary);max-width:680px;margin:0 auto 56px;line-height:1.65;text-align:center}
+  .section-intro em{color:var(--accent);font-style:italic}
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto}
+  @media(max-width:760px){.who-grid{grid-template-columns:1fr}}
+  .who-card{padding:36px 28px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px}
+  .who-card .num{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--accent);font-weight:600;line-height:1;margin-bottom:12px}
+  .who-card h3{font-size:21px;margin-bottom:12px;color:var(--text-primary)}
+  .who-card p{color:var(--text-secondary);font-size:14px;line-height:1.7}
+  .tier-list{max-width:880px;margin:0 auto}
+  .tier{padding:36px 32px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;margin-bottom:18px}
+  .tier .tier-num{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--accent);text-transform:uppercase;letter-spacing:0.16em;margin-bottom:10px;font-weight:600}
+  .tier h3{font-size:26px;margin-bottom:14px;color:var(--text-primary)}
+  .tier .outcome{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--accent-bright);font-style:italic;line-height:1.4;margin-bottom:14px}
+  .tier p{color:var(--text-secondary);font-size:15px;line-height:1.7}
+  .work-note{margin:48px auto 0;padding:24px 28px;max-width:780px;text-align:center;font-style:italic;color:var(--text-secondary);font-size:15px;line-height:1.7;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .founder-block{display:flex;flex-direction:column;gap:36px;max-width:880px;margin:0 auto;align-items:center}
+  .founder-text{width:100%;text-align:left}
+  .founder-text .name-loc{font-size:13px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px}
+  .founder-text h3{font-size:32px;margin-bottom:18px}
+  .founder-text .key-quote{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--text-primary);font-style:italic;line-height:1.4;margin-bottom:24px;padding:18px 22px;border-left:3px solid var(--accent);background:var(--accent-soft)}
+  .founder-text .key-quote em{color:var(--accent);font-style:italic}
+  .founder-text p{color:var(--text-secondary);font-size:15px;line-height:1.75;margin-bottom:14px}
+  .founder-text .key-statement{font-weight:600;color:var(--text-primary);font-size:16px;margin:18px 0;line-height:1.6}
+  .founder-text ul{list-style:none;padding:0;margin:18px 0 0 0}
+  .founder-text li{padding:6px 0;color:var(--text-secondary);font-size:14px;border-bottom:1px solid var(--border)}
+  .founder-text li:last-child{border-bottom:0}
+  .founder-text li::before{content:"\00B7";color:var(--accent);margin-right:10px;font-weight:bold}
+  .founder-text .trust-badge{display:inline-block;margin-top:20px;padding:8px 14px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:100px;font-size:12px;color:var(--accent-bright);letter-spacing:0.08em}
+  .receipts-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:0 auto}
+  @media(max-width:760px){.receipts-wall{grid-template-columns:1fr}}
+  .receipt{padding:28px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;font-style:italic;color:var(--text-secondary);font-size:14px;line-height:1.65}
+  .receipt .name{display:block;margin-top:14px;font-style:normal;color:var(--accent);font-size:13px;letter-spacing:0.06em;font-weight:600}
+  .receipts-note{text-align:center;margin-top:36px;font-size:13px;color:var(--text-muted);font-style:italic;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.7}
+  .faq{max-width:780px;margin:0 auto}
+  .faq-item{padding:26px 0;border-bottom:1px solid var(--border)}
+  .faq-item h3{font-size:20px;margin-bottom:12px;color:var(--text-primary);text-align:left}
+  .faq-item p{color:var(--text-secondary);font-size:15px;line-height:1.7}
+  .form-frame{max-width:680px;margin:0 auto;padding:40px;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg-elev);box-shadow:0 30px 80px rgba(0,0,0,0.5)}
+  .form-frame h3{font-size:26px;margin-bottom:8px;text-align:center}
+  .form-frame p{color:var(--text-secondary);font-size:14px;text-align:center;margin-bottom:24px}
+  .form-frame .form-placeholder{display:block;width:100%;padding:14px 16px;margin-bottom:14px;border:1px solid var(--border);border-radius:3px;background:var(--bg-deep);color:var(--text-secondary);font-family:inherit;font-size:14px}
+  .form-frame .form-placeholder.area{min-height:96px;resize:vertical}
+  .form-frame .submit-btn{display:inline-block;width:100%;padding:14px;background:var(--accent);color:var(--bg-deep);border:0;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+  .final-cta-section{text-align:center;padding:100px 0}
+  .final-cta-section h2{font-size:clamp(32px,4vw,46px);margin-bottom:24px;max-width:780px;margin-left:auto;margin-right:auto}
+  .final-cta-section h2 em{color:var(--accent);font-style:italic;font-weight:400}
+  .final-cta-section p{font-size:17px;color:var(--text-secondary);max-width:580px;margin:0 auto 36px;line-height:1.65}
+  .final-cta-section .tagline{margin-top:48px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--text-primary)}
+  .application-note{font-size:13px;color:var(--text-muted);margin-top:18px;letter-spacing:0.06em;font-style:italic}
+  footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:13px}
+  footer .footer-meta{font-size:12px;letter-spacing:0.04em}
+  footer .footer-disclaimer{margin-top:14px;font-size:11px;color:var(--text-muted);font-style:italic;max-width:780px;margin:14px auto 0;line-height:1.6}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Auto Care HQ &middot; Cheshire</div>
+    <a href="#inquire" class="nav-cta">Run The Scorecard</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Auto Care HQ &middot; The Cheshire Service Scorecard</div>
+    <h1>Pick the right tier before the form, <em>so the conversation after is short.</em></h1>
+    <p class="hero-sub">Ten questions. About 90 seconds. Returns a tier recommendation and a quote band, then pre-fills the inquiry form with what you picked.</p>
+    <p class="hero-meta"><span>Cheshire-Based</span>&middot;<span>Five Service Tiers</span>&middot;<span>Detailer Since 2020</span></p>
+    <div class="cta-wrap"><a href="#inquire" class="cta-primary">Run The Scorecard</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Who This Is For</div>
+    <h2 class="section-title">The scorecard picks the tier. <em>You stay calibrated.</em></h2>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="num">01</div>
+        <h3>The Maintenance Booking</h3>
+        <p>Your car is in good condition. You want a clean. The scorecard routes you to the right tier between the In and Out Valet and the Deep Cleaning depending on what the paint has seen recently.</p>
+      </div>
+      <div class="who-card">
+        <div class="num">02</div>
+        <h3>The Reset Booking</h3>
+        <p>The car has not been properly washed in 6+ months and needs decontamination before anything else can sit on top of the paint. Tar removal, iron removal, a 6-month sealant. The scorecard surfaces the tier and the timing.</p>
+      </div>
+      <div class="who-card">
+        <div class="num">03</div>
+        <h3>The Long-Term Protection Booking</h3>
+        <p>You are considering paint correction, ceramic coating, or a new-car detail. The scorecard walks through current condition, 3-year-vs-7-year coating choice, and the cure window so the form arrives with the tier already picked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent,rgba(212,175,55,0.04),transparent)">
+  <div class="container">
+    <div class="section-eyebrow">The Five Tiers</div>
+    <h2 class="section-title">In plain language. <em>No jargon.</em></h2>
+    <p class="section-intro">The full ladder, top to bottom, in the same order the scorecard walks them.</p>
+
+    <div class="tier-list">
+      <div class="tier">
+        <div class="tier-num">Tier One &middot; In And Out Valet</div>
+        <h3>The maintenance wash.</h3>
+        <p class="outcome">For the car that is in good shape and just wants a proper clean: wheels, exterior, interior.</p>
+        <p>Wheels cleaned. Safe exterior wash. Tyre and trim dressing. Quick interior. The entry tier for a regular cadence. Investment band: starting tier.</p>
+      </div>
+      <div class="tier">
+        <div class="tier-num">Tier Two &middot; Deep Cleaning</div>
+        <h3>The reset wash.</h3>
+        <p class="outcome">For the car that has not been properly cleaned in 6+ months and needs decontamination before anything else.</p>
+        <p>Exterior wash. Tar removal. Iron removal. 6-month sealant after the deep clean is finished. The work behind any future polish or coating. Investment band: above the starting tier.</p>
+      </div>
+      <div class="tier">
+        <div class="tier-num">Tier Three &middot; Paint Correction</div>
+        <h3>Machine polishing to remove swirls and light defects.</h3>
+        <p class="outcome">For the paint that needs work done before any long-term coating can be applied.</p>
+        <p>Exterior deep clean. Iron and tar removal. Clay bar. Multi-stage machine polishing. The step that sits between decontamination and ceramic coating. Investment band: mid-tier.</p>
+      </div>
+      <div class="tier">
+        <div class="tier-num">Tier Four &middot; Ceramic Coating</div>
+        <h3>The long-term protection layer.</h3>
+        <p class="outcome">For the car that is corrected and ready for a coating that lasts 3 or 7 years depending on the product chosen.</p>
+        <p>Full decontamination. Machine polish. 3 or 7 year coating. 24-hour cure window indoors after the coating is applied. Investment band: premium tier.</p>
+      </div>
+      <div class="tier">
+        <div class="tier-num">Tier Five &middot; New Car Detail</div>
+        <h3>The full work for a just-delivered car.</h3>
+        <p class="outcome">For the new car that is going straight from delivery to a 7-year coating without prior contamination.</p>
+        <p>Full decontamination. Enhancement polish. 7-year ceramic coating. The flagship tier. Investment band: top tier.</p>
+      </div>
+    </div>
+    <p class="work-note">Quote bands surface inside the scorecard based on the car, the current condition, and the tier the scorecard recommends. The inquiry form arrives pre-filled with the tier so the conversation after is short.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">About Heather</div>
+    <h2 class="section-title">The detailer behind Auto Care HQ, <em>working in Cheshire since 2020.</em></h2>
+    <div class="founder-block">
+      <div class="founder-text">
+        <div class="name-loc">Heather &middot; Founder, Auto Care HQ &middot; Cheshire, North West England</div>
+        <h3>About Heather</h3>
+        <div class="key-quote">"Decontaminate first. Polish if needed. <em>Then protect.</em>"</div>
+        <p>Heather founded Auto Care HQ in 2020. Detailing started as a hobby, then turned into the working business. Over 100 cars detailed in the early phase. Specialisms include machine polishing, ceramic coating, headlight restoration, and interior detailing.</p>
+        <p class="key-statement">The work is process; the result varies by paint condition. The scorecard exists so the conversation about tier and timing is calibrated before the inquiry form arrives.</p>
+        <ul>
+          <li>~156K Instagram followers (@autocarehq)</li>
+          <li>Two YouTube channels (Auto Care HQ Main + Auto Care HQ Extra)</li>
+          <li>200+ written detailing guides on autocarehq.com</li>
+          <li>Auto Care HQ newsletter (Mailchimp, monthly)</li>
+          <li>Brand ambassador: The Rag Company</li>
+          <li>Podcast appearances: The Cleaner Cast, Specky and Paul Talk Detailing</li>
+          <li>Waxstock event participation</li>
+          <li>Premium brands used: Garage Therapy, Pyramid Car Care, High Definition Detailing, Soft99, CarPro, Koch Chemie, Infinity Wax</li>
+        </ul>
+        <span class="trust-badge">Detailer Since 2020 &middot; Cheshire Service Area &middot; Auto Care HQ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent,rgba(212,175,55,0.04),transparent)">
+  <div class="container">
+    <div class="section-eyebrow">A Note On Reviews</div>
+    <h2 class="section-title">Placeholder receipts. <em>Real Auto Care HQ reviews swap in on install.</em></h2>
+    <p class="section-intro">The sample testimonials below are placeholders for the AG1 build sample. Real Auto Care HQ Google reviews and past-customer notes swap in during the day-one content lock with Heather.</p>
+    <div class="receipts-wall">
+      <div class="receipt">"The scorecard sized the tier correctly and the contact form was already pre-filled with what I picked. The reply came back the same day with a date offered."<span class="name">- Placeholder, sample build</span></div>
+      <div class="receipt">"Ceramic coating week ran exactly to the timing in the email sequence. Day 1 decontamination, paint correction the day after, coating on day three, hand-back day four. No surprises."<span class="name">- Placeholder, sample build</span></div>
+      <div class="receipt">"Came from the YouTube channel for the deep-clean tier. Tier was the right one, postcode flagged Cheshire-East fit, booking happened the same week."<span class="name">- Placeholder, sample build</span></div>
+    </div>
+    <p class="receipts-note">Placeholder receipts. Real reviews from the Auto Care HQ Google business profile and past-customer notes load in during the day-one install with Heather.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">Common questions, <em>before running the scorecard.</em></h2>
+    <div class="faq">
+      <div class="faq-item"><h3>How long does the scorecard take?</h3><p>About 90 seconds. Ten questions covering vehicle, current condition, target outcome, timeline, postcode, and budget band. Returns a tier recommendation, a quote band, and a pre-filled inquiry-form link.</p></div>
+      <div class="faq-item"><h3>What service area does Auto Care HQ cover?</h3><p>Cheshire East. The scorecard captures your postcode and flags the route distance from the workshop. Service area is local; the scorecard is honest about edges.</p></div>
+      <div class="faq-item"><h3>How does the contact form know what tier I picked?</h3><p>The scorecard passes the tier into the form on submit. You see the tier already selected when the form loads. No re-entering.</p></div>
+      <div class="faq-item"><h3>What if the scorecard says I am the wrong fit?</h3><p>The scorecard is honest. If the answer is "too early" or "wrong region", it tells you. The DIY guides on autocarehq.com cover most of what comes up at home. The newsletter is the second-best place to stay close to the work.</p></div>
+      <div class="faq-item"><h3>What is the investment band for each tier?</h3><p>The quote band surfaces inside the scorecard based on the tier the scorecard recommends and the current condition of the car. The inquiry form arrives pre-filled with the tier and the band; the exact quote locks after the form is submitted and the car is sized.</p></div>
+      <div class="faq-item"><h3>What does Auto Care HQ not do?</h3><p>Detailing only. No body shop work, no PPF wraps, no smart repair, no resprays. If the paint is past correction, the scorecard routes you out and recommends a body shop in the region.</p></div>
+      <div class="faq-item"><h3>How fast can I book?</h3><p>The contact form returns a tier reply same day in most cases. Booking is subject to availability at the workshop. Ceramic coating weeks book out further ahead than valet weeks.</p></div>
+      <div class="faq-item"><h3>What if I am outside the UK?</h3><p>The service area is Cheshire East. If you are an international visitor, the autocarehq.com content surface (200+ written guides and the YouTube channels) is where the value lives for you. The newsletter is monthly.</p></div>
+      <div class="faq-item"><h3>Do I need to apply for any tier?</h3><p>No application. The scorecard is a router, not a gate. Every tier from the In and Out Valet to the New Car Detail is open to inquiry.</p></div>
+      <div class="faq-item"><h3>Why is the form pre-filled?</h3><p>So the conversation after is short. The form is the calibration step. Once the tier and the car details are in, the reply is a date and a hand-back plan, not a back-and-forth on tier choice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="inquire" style="background:linear-gradient(180deg,transparent,rgba(212,175,55,0.04),transparent)">
+  <div class="container-narrow">
+    <div class="section-eyebrow">Run The Scorecard</div>
+    <h2 class="section-title">Ten questions. <em>About 90 seconds.</em></h2>
+    <p class="section-intro">The scorecard returns a tier recommendation and a quote band, then pre-fills the inquiry form. Sample placeholder below. The live scorecard installs on autocarehq.co.uk during day-one of the AG1 install.</p>
+    <div class="form-frame">
+      <h3>Auto Care HQ &middot; Service Scorecard</h3>
+      <p>Sample form placeholder. The live scorecard runs on autocarehq.co.uk/scorecard post-install.</p>
+      <input type="text" class="form-placeholder" placeholder="Vehicle make and model" disabled>
+      <input type="text" class="form-placeholder" placeholder="Postcode" disabled>
+      <input type="text" class="form-placeholder" placeholder="When was the last proper decontamination?" disabled>
+      <input type="text" class="form-placeholder" placeholder="Target outcome (maintenance / reset / long-term protection)" disabled>
+      <input type="text" class="form-placeholder" placeholder="Timeline (this week / this month / planning ahead)" disabled>
+      <textarea class="form-placeholder area" placeholder="Anything else you would like the scorecard to factor in" disabled></textarea>
+      <button type="button" class="submit-btn">Sample &middot; Scorecard Installs Post-Build</button>
+    </div>
+    <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--text-muted)">Sample landing page built by AG1 Consulting. To walk the install plan with Andrei: <a href="https://calendly.com/ag-copy/call-with-andrei" style="color:var(--accent)">calendly.com/ag-copy/call-with-andrei</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="container-narrow">
+    <div class="final-cta-section">
+      <h2>Decontaminate first. Polish if needed. <em>Then protect.</em></h2>
+      <p>The scorecard runs the questions in the same order the work runs in the workshop. Tier and timing surface before the inquiry form, so the conversation after is short.</p>
+      <div class="cta-wrap"><a href="#inquire" class="cta-primary">Run The Scorecard</a></div>
+      <p class="application-note">Sample 90-second flow &middot; Live scorecard installs on autocarehq.co.uk</p>
+      <p class="tagline">The audience is the voice. The scorecard is the calibration.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p class="footer-meta">Auto Care HQ &middot; Heather &middot; Cheshire &middot; 2026</p>
+    <p class="footer-disclaimer">Sample landing page built by AG1 Consulting in AG1 brand colours. Brand colours and copy lock with Heather on day one of the install. Real Auto Care HQ reviews and past-customer notes swap in for the placeholder receipts during day-one content lock.</p>
+  </div>
+</footer>
+
+</body>
+</html>
